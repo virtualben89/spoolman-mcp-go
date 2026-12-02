@@ -6,8 +6,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-02
+
+Dependency update. No changes to tools, configuration or defaults.
+
 ### Changed
-- Release notes are now taken from this changelog.
+- **MCP Go SDK updated from v1.8.0 to v1.9.0.** Relevant for this server:
+  - Long-running HTTP responses (SSE streams) now get a keep-alive comment every 30 seconds, so reverse
+    proxies no longer drop idle connections.
+  - Stricter MCP spec compliance: requests sent before `initialize` are answered with
+    `-32600 Invalid Request`, unexpected handler errors carry the standard code `-32603`, and large
+    JSON numbers keep their exact value.
+  - Further hardening of peer-controlled input (stdio frame size limit, header parsing).
+  - The SDK now logs session start/end at `info` level.
+- Release notes are now taken from `CHANGELOG.md`; a release tag without a changelog entry fails CI.
+
+### Checked
+- Container base images (`golang:1.27-alpine`, `docker/dockerfile:1`) are already at their newest
+  digests; Go 1.27.4 is the current release.
+- `govulncheck`, Trivy (image) and gosec report no findings.
+
+**Upgrade notes:** none. MCP clients that rely on the old non-standard error code `0` can temporarily
+set `MCPGODEBUG=nointernalerrorcode=1` (removed in SDK v1.11.0).
 
 ## [0.1.3] - 2026-11-23
 
@@ -94,7 +114,8 @@ First release.
 - Container image `ghcr.io/virtualben89/spoolman-mcp-go` (`FROM scratch`, non-root, ~14 MB,
   amd64/arm64/armv7) and release binaries for Linux, macOS and Windows.
 
-[Unreleased]: https://github.com/virtualben89/spoolman-mcp-go/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/virtualben89/spoolman-mcp-go/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/virtualben89/spoolman-mcp-go/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/virtualben89/spoolman-mcp-go/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/virtualben89/spoolman-mcp-go/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/virtualben89/spoolman-mcp-go/compare/v0.1.0...v0.1.1
