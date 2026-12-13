@@ -3,7 +3,7 @@ module github.com/virtualben89/spoolman-mcp-go
 go 1.27.4
 
 require (
-	github.com/google/jsonschema-go v0.4.3
+	github.com/google/jsonschema-go v0.4.4
 	github.com/modelcontextprotocol/go-sdk v1.9.0
 )
 
